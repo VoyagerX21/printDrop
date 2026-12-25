@@ -1,0 +1,37 @@
+# Render Blueprint for PrintDrop
+# Spec: https://render.com/docs/blueprint-spec
+# Deploy: Push this repo to GitHub/GitLab -> Render Dashboard -> New -> Blueprint
+
+services:
+  # 1. Private Redis-compatible Key Value store (internal network only)
+  - type: keyvalue
+    name: printdrop-redis
+    plan: free # Note: free plan has 25 MB RAM. Upgrade to starter/standard for heavy 15 MB PDF traffic.
+    maxmemoryPolicy: volatile-ttl
+    ipAllowList: [] # Internal Render network only — never exposed publicly
+
+  # 2. PrintDrop Next.js 16 standalone web app (uses existing Dockerfile)
+  - type: web
+    name: printdrop
+    runtime: docker
+    plan: free # Note: free plan sleeps after 15 min idle (use starter for always-on instant links)
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOSTNAME
+        value: "0.0.0.0"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      # Automatically injected from the private Key Value instance above
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: printdrop-redis
+          property: connectionString
+      # Optional: prompted securely in Render Dashboard — never stored in Git
+      - key: JEV_API_KEY
+        sync: false

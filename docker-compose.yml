@@ -45,7 +45,6 @@ services:
       PORT: "3000"
       HOSTNAME: "0.0.0.0"
       REDIS_URL: redis://:${REDIS_PASSWORD:-printonce-local-change-me}@redis:6379
-      JEV_API_KEY: ${JEV_API_KEY:-}
     depends_on:
       redis:
         condition: service_healthy

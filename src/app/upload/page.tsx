@@ -5,7 +5,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { SenderUploadForm } from "@/components/SenderUploadForm";
 
 export const metadata: Metadata = {
-  title: "Prepare Document",
+  title: "Upload",
   description:
     "Upload a PDF, JPG, or PNG, set an expiration timer, optional verbal PIN, and watermark, and generate an encrypted one-time print link right in your browser.",
   alternates: { canonical: "/upload" },
@@ -48,8 +48,7 @@ export default function UploadPage() {
             </h1>
           </div>
           <p className="max-w-sm text-xs leading-relaxed text-[#434E68]">
-            Upload your document, configure access rules, and optionally classify its filename with
-            Jev System One.
+            Upload your document, configure its access rules, and create a temporary encrypted link.
           </p>
         </div>
 

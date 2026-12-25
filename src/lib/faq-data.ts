@@ -17,10 +17,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     a: "No. Your browser encrypts the file with AES-256-GCM before upload. The decryption key lives strictly inside the URL #fragment, which browsers do not transmit in HTTP requests.",
   },
   {
-    q: "What does the optional Jev AI advisor see?",
-    a: "Only when you click Analyze label, it sends the document filename/label and file type (never file bytes or contents) to TypeSafe AI's Jev System One API to recommend a TTL, PIN, and watermark preset.",
-  },
-  {
     q: "Can a web app guarantee the shopkeeper cannot screenshot or save the document?",
     a: "No web app can guarantee that. While PrintOnce avoids ordinary download workflows, blurs previews on screen, offers direct BLE/USB printing where supported, and clears its own buffers afterward, the shopkeeper still controls their OS print dialog (Save as PDF), print spooler, and cameras.",
   },

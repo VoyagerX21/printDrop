@@ -253,7 +253,7 @@ export default function HomePage() {
                 {
                   step: "NODE_01",
                   title: "Your device",
-                  desc: "AES-256-GCM encryption runs locally before upload. Optional Jev advisor inspects only the label.",
+                  desc: "AES-256-GCM encryption runs locally before upload. Plaintext never leaves your browser.",
                   badge: "CLIENT_SIDE",
                 },
                 {
@@ -326,7 +326,7 @@ export default function HomePage() {
                 {
                   step: "STEP_01",
                   title: "Upload & configure",
-                  desc: "Pick PDF, JPG, or PNG (≤15 MB). Set TTL, optional 4-digit verbal PIN, and diagonal print watermark — or run the optional Jev sensitivity advisor.",
+                  desc: "Pick PDF, JPG, or PNG (≤15 MB). Set TTL, optional 4-digit verbal PIN, and diagonal print watermark.",
                   code: "encrypt(envelope, AES_256_GCM)",
                 },
                 {

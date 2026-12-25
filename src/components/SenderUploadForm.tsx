@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   Clock,
-  Cpu,
   FileImage,
   FileText,
   KeyRound,
@@ -28,7 +27,6 @@ import {
   type AllowedMimeType,
   type AllowedTtlSeconds,
 } from "@/lib/types";
-import type { JevAdviceResult } from "@/app/api/advise/route";
 
 const DEFAULT_WATERMARK = "ONE-TIME PRINT • DO NOT RETAIN • [TIMESTAMP]";
 
@@ -56,13 +54,6 @@ function inferMimeType(file: File): AllowedMimeType | null {
   return null;
 }
 
-const CATEGORY_LABELS: Record<JevAdviceResult["category"], string> = {
-  identity: "IDENTITY_DOC",
-  financial: "FINANCIAL_RECORD",
-  employment_legal: "EMPLOYMENT_LEGAL",
-  everyday: "EVERYDAY_PRINT",
-};
-
 export function SenderUploadForm() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -78,11 +69,6 @@ export function SenderUploadForm() {
   const [useWatermark, setUseWatermark] = useState(true);
   const [watermarkText, setWatermarkText] = useState(DEFAULT_WATERMARK);
 
-  // Optional Jev System One advisor (inspects ONLY filename/label — never file bytes)
-  const [jevLoading, setJevLoading] = useState(false);
-  const [jevAdvice, setJevAdvice] = useState<JevAdviceResult | null>(null);
-  const [jevError, setJevError] = useState<string | null>(null);
-
   const [stage, setStage] = useState<UploadStage>("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -94,8 +80,6 @@ export function SenderUploadForm() {
 
   const validateAndSetFile = useCallback((candidate: File | null) => {
     setError(null);
-    setJevAdvice(null);
-    setJevError(null);
     if (!candidate) return;
 
     const detectedMime = inferMimeType(candidate);
@@ -143,46 +127,8 @@ export function SenderUploadForm() {
     setFile(null);
     setMimeType(null);
     setThumbnailUrl(null);
-    setJevAdvice(null);
-    setJevError(null);
     setError(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
-  };
-
-  const handleAskJev = async () => {
-    if (!file || !mimeType) return;
-    setJevLoading(true);
-    setJevError(null);
-    try {
-      const res = await fetch("/api/advise", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ label: file.name, mimeType }),
-        cache: "no-store",
-      });
-      const data = (await res.json()) as JevAdviceResult & { error?: string };
-      if (!res.ok) {
-        throw new Error(data.error || "Jev advisor is unavailable.");
-      }
-      setJevAdvice(data);
-    } catch (err) {
-      setJevError(err instanceof Error ? err.message : "Could not reach Jev advisor.");
-    } finally {
-      setJevLoading(false);
-    }
-  };
-
-  const applyJevPreset = () => {
-    if (!jevAdvice) return;
-    setTtlSeconds(jevAdvice.recommendedTtlSeconds);
-    setUseWatermark(jevAdvice.recommendWatermark);
-    if (jevAdvice.recommendPin) {
-      setUsePin(true);
-      if (!/^\d{4}$/.test(pin)) {
-        const randPin = String(Math.floor(1000 + Math.random() * 9000));
-        setPin(randPin);
-      }
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -320,7 +266,7 @@ export function SenderUploadForm() {
         disabled={busy}
       />
 
-      {/* LEFT: Document Dropzone + Opt-in Jev System One Advisor */}
+      {/* LEFT: Document Dropzone */}
       <section className="space-y-5 lg:col-span-6">
         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#434E68]">
           <span className="font-bold text-[#193061]">[01 // DOCUMENT]</span>
@@ -435,105 +381,6 @@ export function SenderUploadForm() {
                 Remove
               </button>
             </div>
-          </div>
-        )}
-
-        {/* Opt-in Jev System One Advisor */}
-        {file && (
-          <div className="border border-[#05070E] bg-[#05070E] p-5 text-[#F4F1EA]">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <Cpu className="h-4 w-4 text-[#77CF45]" />
-                <div>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#77CF45]">
-                    JEV_SYSTEM_ONE // OPTIONAL
-                  </p>
-                  <p className="text-xs text-[#818BA6]">
-                    Classify filename only (never uploads file bytes) to suggest preset rules.
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                disabled={jevLoading || busy}
-                onClick={() => void handleAskJev()}
-                className="inline-flex items-center gap-1.5 rounded-sm border border-[#77CF45]/50 bg-[#77CF45]/10 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#77CF45] transition-colors hover:bg-[#77CF45] hover:text-[#05070E] disabled:opacity-50"
-              >
-                {jevLoading && <Loader2 className="h-3 w-3 animate-spin" />}
-                {jevAdvice ? "Re-run" : "Analyze label"}
-              </button>
-            </div>
-
-            {jevError && (
-              <p className="mt-3 border-l-2 border-[#B9382C] pl-3 font-mono text-[11px] text-[#F4F1EA]/80">
-                {jevError}
-              </p>
-            )}
-
-            {jevAdvice && (
-              <div className="mt-4 space-y-3 border-t border-white/10 pt-4 font-mono text-[11px]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[#818BA6]">
-                    CLASS:{" "}
-                    <strong className="text-[#F4F1EA]">
-                      {CATEGORY_LABELS[jevAdvice.category]}
-                    </strong>
-                  </span>
-                  <span
-                    className={`px-2 py-0.5 text-[10px] font-bold uppercase ${
-                      jevAdvice.sensitivity === "high"
-                        ? "bg-[#B9382C] text-white"
-                        : jevAdvice.sensitivity === "medium"
-                          ? "bg-[#5D4EAB] text-white"
-                          : "bg-[#D3E2B9] text-[#05070E]"
-                    }`}
-                  >
-                    RISK::{jevAdvice.sensitivity}
-                  </span>
-                </div>
-
-                {/* Probability Bars */}
-                <div className="space-y-2">
-                  <div>
-                    <div className="flex justify-between text-[10px] text-[#D3E2B9]">
-                      <span>noul::recommend_pin</span>
-                      <span>{Math.round(jevAdvice.pinProbability * 100)}%</span>
-                    </div>
-                    <div className="mt-1 h-1.5 w-full bg-white/10">
-                      <div
-                        className="h-full bg-[#77CF45] transition-all"
-                        style={{ width: `${Math.round(jevAdvice.pinProbability * 100)}%` }}
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-[10px] text-[#D3E2B9]">
-                      <span>noul::recommend_watermark</span>
-                      <span>{Math.round(jevAdvice.watermarkProbability * 100)}%</span>
-                    </div>
-                    <div className="mt-1 h-1.5 w-full bg-white/10">
-                      <div
-                        className="h-full bg-[#77CF45] transition-all"
-                        style={{ width: `${Math.round(jevAdvice.watermarkProbability * 100)}%` }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-1">
-                  <span className="text-[10px] text-[#818BA6]">
-                    Suggested TTL: {jevAdvice.recommendedTtlSeconds / 60} min
-                  </span>
-                  <button
-                    type="button"
-                    onClick={applyJevPreset}
-                    className="rounded-sm bg-[#77CF45] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#05070E] hover:bg-[#D3E2B9]"
-                  >
-                    Apply preset
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         )}
       </section>

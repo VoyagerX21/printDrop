@@ -5,7 +5,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Security Model",
+  title: "Security",
   description:
     "How PrintOnce encrypts documents in the browser with AES-256-GCM, isolates decryption keys in the URL fragment, and where OS and printer boundaries begin.",
   alternates: { canonical: "/security" },
@@ -58,8 +58,8 @@ export default function SecurityPage() {
                     desc: "4-digit PINs are hashed client-side (SHA-256), salted server-side with scrypt, and locked out atomically after 5 failed attempts.",
                   },
                   {
-                    title: "Opt-in Jev label advisor",
-                    desc: "Only triggered on click. Sends strictly the document label/filename and MIME type — never file bytes or decrypted text.",
+                    title: "Preview bot protection",
+                    desc: "Messaging crawlers (WhatsApp, Telegram, Slack, Discord, Twitter, Facebook) receive static metadata only and never consume the session.",
                   },
                   {
                     title: "Canvas printing & cleanup",

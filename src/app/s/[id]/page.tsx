@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { SenderDashboardClient } from "@/components/SenderDashboardClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Live Session",
+  robots: { index: false, follow: false, noarchive: true },
+};
 
 interface SenderPageProps {
   params: Promise<{ id: string }>;

@@ -90,7 +90,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 font-mono text-[11px] text-[#818BA6] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} PrintOnce // Ephemeral print bridge</p>
-          <p>AES-256-GCM • CLIENT_KEY_FRAGMENT • JEV_ADVISOR_OPTIONAL</p>
+          <p>AES-256-GCM • CLIENT_KEY_FRAGMENT • EPHEMERAL_STORAGE</p>
         </div>
       </div>
     </footer>

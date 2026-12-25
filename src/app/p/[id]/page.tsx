@@ -10,7 +10,7 @@ const PREVIEW_BOT_UA_REGEX =
 // Static metadata — NEVER queries Redis or consumes the session.
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Secure One-Time Print Link — PrintOnce",
+    title: "Print Document",
     description:
       "End-to-end encrypted document ready for one-time printing. Zero downloads. Auto-wipes from memory after printing.",
     robots: { index: false, follow: false, noarchive: true },

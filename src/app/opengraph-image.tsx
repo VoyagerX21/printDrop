@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export const alt = "PrintOnce — Print it. Don't leave it.";
+export const alt = "PrintOnce | Private One-Time Printing";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

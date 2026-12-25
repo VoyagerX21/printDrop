@@ -266,7 +266,7 @@ export function SenderUploadForm() {
       }
 
       try {
-        sessionStorage.setItem(`printdrop:key:${data.sessionId}`, keyBase64Url);
+        sessionStorage.setItem(`printonce:key:${data.sessionId}`, keyBase64Url);
       } catch {
         // URL hash fragment still carries the key
       }
@@ -312,7 +312,7 @@ export function SenderUploadForm() {
     >
       <input
         ref={fileInputRef}
-        id="printdrop-file-input"
+        id="printonce-file-input"
         type="file"
         accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png"
         className="sr-only"

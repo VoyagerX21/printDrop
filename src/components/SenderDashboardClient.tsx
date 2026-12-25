@@ -80,14 +80,14 @@ export function SenderDashboardClient({
     if (hashKey) {
       setKeyFragment(hashKey);
       try {
-        sessionStorage.setItem(`printdrop:key:${sessionId}`, hashKey);
+        sessionStorage.setItem(`printonce:key:${sessionId}`, hashKey);
       } catch {
         // ignore storage restrictions
       }
       return;
     }
     try {
-      const stored = sessionStorage.getItem(`printdrop:key:${sessionId}`);
+      const stored = sessionStorage.getItem(`printonce:key:${sessionId}`);
       if (stored) setKeyFragment(stored);
     } catch {
       // ignore
@@ -116,7 +116,7 @@ export function SenderDashboardClient({
         setLoadError(null);
         if (parsed.session.status === "WIPED" || parsed.session.status === "EXPIRED") {
           try {
-            sessionStorage.removeItem(`printdrop:key:${sessionId}`);
+            sessionStorage.removeItem(`printonce:key:${sessionId}`);
           } catch {
             // ignore
           }
@@ -167,7 +167,7 @@ export function SenderDashboardClient({
     const pinNote = snapshot?.hasPin
       ? " (I'll share the 4-digit PIN with you separately.)"
       : "";
-    const text = `One-time encrypted print link via PrintDrop${pinNote}:\n${shareUrl}`;
+    const text = `One-time encrypted print link via PrintOnce${pinNote}:\n${shareUrl}`;
     return `https://wa.me/?text=${encodeURIComponent(text)}`;
   }, [shareUrl, snapshot?.hasPin]);
 
@@ -216,7 +216,7 @@ export function SenderDashboardClient({
         const data = (await res.json()) as { session: SenderSessionSnapshot };
         setSnapshot(data.session);
         try {
-          sessionStorage.removeItem(`printdrop:key:${sessionId}`);
+          sessionStorage.removeItem(`printonce:key:${sessionId}`);
         } catch {
           // ignore
         }

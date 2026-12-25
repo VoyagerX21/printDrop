@@ -91,7 +91,7 @@ export default function HomePage() {
                 </div>
                 <div className="overflow-hidden border border-white/10 bg-[#EAE6DC]">
                   <img
-                    src="/images/hero-printdrop.jpg"
+                    src="/images/hero-printonce.jpg"
                     alt="Modern print shop counter with a dark laser printer emitting a softly blurred confidential document beside an out-of-focus monitor"
                     className="aspect-[4/3] w-full object-cover"
                   />
@@ -184,7 +184,7 @@ export default function HomePage() {
                   [02 // ARCHITECTURE]
                 </span>
                 <h2 className="mt-3 font-display text-3xl leading-[1.18] font-bold tracking-[-0.02em] text-[#05070E] sm:text-4xl">
-                  Meet PrintDrop. The one-time bridge between document and printer.
+                  Meet PrintOnce. The one-time bridge between document and printer.
                 </h2>
               </div>
               <p className="text-[15px] leading-relaxed text-[#434E68] lg:col-span-5">
@@ -312,7 +312,7 @@ export default function HomePage() {
 
         {/* Section 7: Comparison */}
         <section
-          id="why-printdrop"
+          id="why-printonce"
           className="border-b border-[#D4D0C5] bg-[#F4F1EA] py-20 sm:py-24 scroll-mt-16"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -349,7 +349,7 @@ export default function HomePage() {
               <div className="jev-panel border border-[#05070E] bg-[#FFFFFF] p-7 sm:p-8">
                 <span className="inline-flex items-center gap-1.5 bg-[#D3E2B9] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#05070E]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#69B649]" />
-                  PRINTDROP_PROTOCOL
+                  PRINTONCE_PROTOCOL
                 </span>
                 <h3 className="mt-2.5 font-display text-2xl font-bold text-[#05070E]">
                   Temporary encrypted print bridge
@@ -374,7 +374,7 @@ export default function HomePage() {
 
             <p className="mt-6 max-w-3xl border-l-2 border-[#5D4EAB] pl-4 text-xs leading-relaxed text-[#434E68]">
               <strong className="font-semibold text-[#05070E]">Honest boundary note:</strong>{" "}
-              PrintDrop secures transport and cleans up application-managed buffers. No web app can
+              PrintOnce secures transport and cleans up application-managed buffers. No web app can
               prevent a recipient from photographing a screen, picking &ldquo;Save as PDF&rdquo; in
               an OS dialog, or retaining OS print-spooler data. Pair with a verbal PIN and watermark
               for sensitive records.
@@ -469,7 +469,7 @@ export default function HomePage() {
                 href="/upload"
                 className="inline-flex items-center gap-2 rounded-sm bg-[#77CF45] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#05070E] transition-colors hover:bg-[#D3E2B9]"
               >
-                Print privately with PrintDrop
+                Print privately with PrintOnce
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link

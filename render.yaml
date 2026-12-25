@@ -1,18 +1,18 @@
-# Render Blueprint for PrintDrop
+# Render Blueprint for PrintOnce
 # Spec: https://render.com/docs/blueprint-spec
 # Deploy: Push this repo to GitHub/GitLab -> Render Dashboard -> New -> Blueprint
 
 services:
   # 1. Private Redis-compatible Key Value store (internal network only)
   - type: keyvalue
-    name: printdrop-redis
+    name: printonce-redis
     plan: free # Note: free plan has 25 MB RAM. Upgrade to starter/standard for heavy 15 MB PDF traffic.
     maxmemoryPolicy: volatile-ttl
     ipAllowList: [] # Internal Render network only — never exposed publicly
 
-  # 2. PrintDrop Next.js 16 standalone web app (uses existing Dockerfile)
+  # 2. PrintOnce Next.js 16 standalone web app (uses existing Dockerfile)
   - type: web
-    name: printdrop
+    name: printonce
     runtime: docker
     plan: free # Note: free plan sleeps after 15 min idle (use starter for always-on instant links)
     dockerfilePath: ./Dockerfile
@@ -30,7 +30,7 @@ services:
       - key: REDIS_URL
         fromService:
           type: keyvalue
-          name: printdrop-redis
+          name: printonce-redis
           property: connectionString
       # Optional: prompted securely in Render Dashboard — never stored in Git
       - key: JEV_API_KEY

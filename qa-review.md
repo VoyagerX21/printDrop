@@ -1,4 +1,4 @@
-# PrintDrop — QA Review & AI System Testing Report
+# PrintOnce — QA Review & AI System Testing Report
 
 **Date:** 2026-12-24  
 **Skills applied:** `/ai-qa-review`, `/ai-system-testing`  
@@ -58,7 +58,7 @@ Executed `owasp-check.mjs` 3 consecutive times against `http://localhost:3000`:
 - **Over-Mocking:** `N/A` — zero mocks used.
 
 #### 5. AI-Generated Test Smells
-- **Closed AI Loop (High):** Both PrintDrop's implementation and `owasp-check.mjs` were authored by the same AI agent in the same session. While the tests caught 3 real header/rate-limit gaps, they share the author's assumptions about the API contract (e.g. they never test the **real browser** `pdfjs-dist` worker render or `@media print` output!). **Fix:** Add at least one human-reviewed Playwright E2E test verifying PDF canvas rendering, `@media print` unblur, `afterprint` wipe, and `window.location.hash` removal.
+- **Closed AI Loop (High):** Both PrintOnce's implementation and `owasp-check.mjs` were authored by the same AI agent in the same session. While the tests caught 3 real header/rate-limit gaps, they share the author's assumptions about the API contract (e.g. they never test the **real browser** `pdfjs-dist` worker render or `@media print` output!). **Fix:** Add at least one human-reviewed Playwright E2E test verifying PDF canvas rendering, `@media print` unblur, `afterprint` wipe, and `window.location.hash` removal.
 - **Hallucinated Locators / Fabricated Imports:** `N/A` for API script (verified live against running server).
 - **Generic Test Data:** Uses hardcoded `"1111"`, `"2222"`, `"9876"`, `"WM"`, `"%PDF-1.4"` — minor; fine for crypto probes, better generated via factories in committed tests.
 
@@ -122,7 +122,7 @@ To convert the top recurring smells into CI gates:
 ## Part 2: AI System Testing (`/ai-system-testing`)
 
 ### Product LLM Surface
-PrintDrop ships **zero AI/LLM features** — there are no prompts, model calls, RAG pipelines, chatbots, embeddings, or tool-calling agents in the application. Therefore:
+PrintOnce ships **zero AI/LLM features** — there are no prompts, model calls, RAG pipelines, chatbots, embeddings, or tool-calling agents in the application. Therefore:
 - Prompt regression (`promptfoo eval`), DeepEval tool-call metrics, Ragas RAG faithfulness, judge calibration, and Garak red-team scans are **N/A for this product**.
 
 ### Agent-as-Target Injection Detector Check

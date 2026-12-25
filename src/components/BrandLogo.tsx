@@ -55,7 +55,7 @@ export function BrandLogo({ compact = false, tone = "light" }: BrandLogoProps) {
               isDark ? "text-[#F4F1EA]" : "text-[#05070E]"
             }`}
           >
-            PRINT<span className="text-[#69B649]">DROP</span>
+            PRINT<span className="text-[#69B649]">ONCE</span>
           </span>
           <span
             className={`mt-1 font-mono text-[9px] font-medium uppercase tracking-[0.18em] ${

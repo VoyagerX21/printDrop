@@ -42,7 +42,7 @@ function getSubtle(): SubtleCrypto {
   const subtle = globalThis.crypto?.subtle;
   if (!subtle) {
     throw new Error(
-      "Web Crypto API is unavailable. Please open PrintDrop over HTTPS or localhost."
+      "Web Crypto API is unavailable. Please open PrintOnce over HTTPS or localhost."
     );
   }
   return subtle;
@@ -199,7 +199,7 @@ export async function hashPinClient(pin: string): Promise<string> {
     throw new Error("PIN must be exactly 4 digits.");
   }
   const subtle = getSubtle();
-  const encoded = new TextEncoder().encode(`printdrop:v1:pin:${normalized}`);
+  const encoded = new TextEncoder().encode(`printonce:v1:pin:${normalized}`);
   const digest = await subtle.digest("SHA-256", encoded);
   zeroBuffer(encoded);
   const hashBytes = new Uint8Array(digest);

@@ -1,4 +1,4 @@
-# PrintDrop — OWASP Top 10 (2025) Security Coverage & Audit
+# PrintOnce — OWASP Top 10 (2025) Security Coverage & Audit
 
 **Date:** 2026-12-24  
 **Target:** `http://localhost:3000` (Next.js `16.5.3` dev server, in-memory fallback store)  

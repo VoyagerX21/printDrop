@@ -34,8 +34,8 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#why-printdrop" className="text-[#F4F1EA]/85 hover:text-[#77CF45]">
-                    Why PrintDrop
+                  <Link href="/#why-printonce" className="text-[#F4F1EA]/85 hover:text-[#77CF45]">
+                    Why PrintOnce
                   </Link>
                 </li>
                 <li>
@@ -77,10 +77,10 @@ export function SiteFooter() {
                 <li className="text-[#818BA6]">Feedback &amp; notes</li>
                 <li>
                   <a
-                    href="mailto:hello@printdrop.local"
+                    href="mailto:hello@printonce.local"
                     className="font-mono text-xs text-[#D3E2B9] underline decoration-[#77CF45]/60 underline-offset-4 hover:text-[#77CF45]"
                   >
-                    hello@printdrop.local
+                    hello@printonce.local
                   </a>
                 </li>
               </ul>
@@ -89,7 +89,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 font-mono text-[11px] text-[#818BA6] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} PrintDrop // Ephemeral print bridge</p>
+          <p>© {new Date().getFullYear()} PrintOnce // Ephemeral print bridge</p>
           <p>AES-256-GCM • CLIENT_KEY_FRAGMENT • JEV_ADVISOR_OPTIONAL</p>
         </div>
       </div>

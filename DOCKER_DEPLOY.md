@@ -1,6 +1,6 @@
-# Deploying PrintDrop with Docker Hub & Docker Compose
+# Deploying PrintOnce with Docker Hub & Docker Compose
 
-PrintDrop ships with a multi-stage standalone [Dockerfile](Dockerfile) and a zero-retention [docker-compose.yml](docker-compose.yml) pairing the app with `redis:7-alpine` (persistence disabled: `--save "" --appendonly no`).
+PrintOnce ships with a multi-stage standalone [Dockerfile](Dockerfile) and a zero-retention [docker-compose.yml](docker-compose.yml) pairing the app with `redis:7-alpine` (persistence disabled: `--save "" --appendonly no`).
 
 > **Important (HTTPS required):** Browser Web Crypto (`crypto.subtle`) only runs on `https://` domains or `http://localhost`. Put a TLS reverse proxy (Caddy, Nginx, Cloudflare Tunnel, or Traefik) in front of port `3000` in production.
 
@@ -30,19 +30,19 @@ Replace `<username>` with your Docker Hub username:
 
 ```bash
 docker login
-docker build -t <username>/printdrop:1.0.0 -t <username>/printdrop:latest .
-docker push <username>/printdrop:1.0.0
-docker push <username>/printdrop:latest
+docker build -t <username>/printonce:1.0.0 -t <username>/printonce:latest .
+docker push <username>/printonce:1.0.0
+docker push <username>/printonce:latest
 ```
 
 ### Multi-architecture build (for both AMD64 servers & ARM64/Raspberry Pi/AWS Graviton)
 
 ```bash
-docker buildx create --use --name printdrop-builder 2>/dev/null || docker buildx use printdrop-builder
+docker buildx create --use --name printonce-builder 2>/dev/null || docker buildx use printonce-builder
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  -t <username>/printdrop:1.0.0 \
-  -t <username>/printdrop:latest \
+  -t <username>/printonce:1.0.0 \
+  -t <username>/printonce:latest \
   --push .
 ```
 
@@ -53,7 +53,7 @@ docker buildx build \
 Copy only `docker-compose.yml` and `.env` to your server (you don't need the source code on the server):
 
 ```env
-DOCKERHUB_IMAGE=<username>/printdrop:latest
+DOCKERHUB_IMAGE=<username>/printonce:latest
 PORT=3000
 REDIS_PASSWORD=<long-random-secret>
 ```
@@ -68,7 +68,7 @@ docker compose up -d --no-build
 Check logs:
 
 ```bash
-docker compose logs -f printdrop
+docker compose logs -f printonce
 ```
 
 Stop everything:
@@ -81,7 +81,7 @@ docker compose down
 
 ## Security & Scaling Notes
 
-- **Private Redis:** Redis is attached only to the internal `printdrop-internal` bridge network — port `6379` is never exposed to the host or internet.
+- **Private Redis:** Redis is attached only to the internal `printonce-internal` bridge network — port `6379` is never exposed to the host or internet.
 - **Zero-retention Redis:** `--save "" --appendonly no` guarantees encrypted blobs never touch disk inside the Redis container.
 - **Non-root container:** Runs as UID `1001` (`nextjs`) with `cap_drop: [ALL]` and `no-new-privileges:true`.
 - **Single vs multi-replica SSE:** Single-container Compose delivers SSE events instantaneously via in-process `EventEmitter`. Multiple replicas behind a load balancer stay synced on heartbeat reads from Redis (add Redis Pub/Sub if you scale horizontally and need sub-second cross-replica kill switches).

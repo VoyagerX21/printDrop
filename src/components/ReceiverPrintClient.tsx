@@ -245,7 +245,7 @@ export function ReceiverPrintClient({ sessionId }: ReceiverPrintClientProps) {
         setStage("ready");
       })
       .catch(() => {
-        setErrorMsg("Unable to reach PrintDrop. Please check your connection and try again.");
+        setErrorMsg("Unable to reach PrintOnce. Please check your connection and try again.");
         setStage("error");
       });
   }, [sessionId]);
@@ -273,7 +273,7 @@ export function ReceiverPrintClient({ sessionId }: ReceiverPrintClientProps) {
         e.stopPropagation();
         showToast(
           key === "p"
-            ? "Use the PrintDrop print button — direct Ctrl+P is disabled."
+            ? "Use the PrintOnce print button — direct Ctrl+P is disabled."
             : "Saving and copying shortcuts are disabled in this session."
         );
       }
@@ -567,8 +567,8 @@ export function ReceiverPrintClient({ sessionId }: ReceiverPrintClientProps) {
         return;
       }
 
-      const ivBase64Url = res.headers.get("X-PrintDrop-IV") || "";
-      const receiverToken = res.headers.get("X-PrintDrop-Receiver-Token") || "";
+      const ivBase64Url = res.headers.get("X-PrintOnce-IV") || "";
+      const receiverToken = res.headers.get("X-PrintOnce-Receiver-Token") || "";
       if (!ivBase64Url || !receiverToken) {
         throw new Error("Server returned incomplete encryption headers.");
       }

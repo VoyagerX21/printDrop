@@ -10,7 +10,7 @@ export function SiteNav() {
 
   const navItems = [
     { href: "/#how-it-works", label: "HOW_IT_WORKS" },
-    { href: "/#why-printdrop", label: "WHY_PRINTDROP" },
+    { href: "/#why-printonce", label: "WHY_PRINTONCE" },
     { href: "/security", label: "SECURITY" },
     { href: "/#faq", label: "FAQ" },
   ];

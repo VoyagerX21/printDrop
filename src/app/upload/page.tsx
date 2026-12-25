@@ -5,7 +5,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { SenderUploadForm } from "@/components/SenderUploadForm";
 
 export const metadata: Metadata = {
-  title: "Prepare Document — PrintDrop",
+  title: "Prepare Document — PrintOnce",
   description:
     "Upload your document, configure expiration and optional security rules, and create an encrypted one-time print link.",
 };

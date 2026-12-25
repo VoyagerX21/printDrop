@@ -24,15 +24,15 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PrintDrop — Print it. Don't leave it.",
+  title: "PrintOnce — Print it. Don't leave it.",
   description:
     "Encrypted one-time print bridge designed for cyber cafes and print shops. Your document is meant to be printed, not stored on someone else's computer.",
   openGraph: {
-    title: "PrintDrop — Print it. Don't leave it.",
+    title: "PrintOnce — Print it. Don't leave it.",
     description:
       "Create encrypted, temporary links for confidential printing without leaving a conventional download behind.",
     type: "website",
-    siteName: "PrintDrop",
+    siteName: "PrintOnce",
   },
 };
 

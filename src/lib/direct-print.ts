@@ -115,7 +115,7 @@ export function getDirectPrintCapabilities(): DirectPrintCapabilities {
 }
 
 /**
- * Optionally probes a partner shop's local PrintDrop Desktop Agent on localhost.
+ * Optionally probes a partner shop's local PrintOnce Desktop Agent on localhost.
  * Returns null quietly if no local helper is running.
  */
 export async function probeLocalAgentPrinters(): Promise<LocalAgentPrinter[] | null> {

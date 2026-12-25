@@ -10,7 +10,7 @@ const PREVIEW_BOT_UA_REGEX =
 // Static metadata — NEVER queries Redis or consumes the session.
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Secure One-Time Print Link — PrintDrop",
+    title: "Secure One-Time Print Link — PrintOnce",
     description:
       "End-to-end encrypted document ready for one-time printing. Zero downloads. Auto-wipes from memory after printing.",
     robots: { index: false, follow: false, noarchive: true },
@@ -19,13 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description:
         "Tap to unlock and print directly from your browser. Zero downloads, auto-wiped after printing.",
       type: "website",
-      siteName: "PrintDrop",
+      siteName: "PrintOnce",
     },
     twitter: {
       card: "summary",
       title: "Secure One-Time Print Link",
       description:
-        "End-to-end encrypted one-time print document via PrintDrop.",
+        "End-to-end encrypted one-time print document via PrintOnce.",
     },
   };
 }
@@ -76,7 +76,7 @@ export default async function ReceiverPage({ params }: ReceiverPageProps) {
               lineHeight: 1.6,
             }}
           >
-            End-to-end encrypted document protected by PrintDrop. Opens only in a real browser
+            End-to-end encrypted document protected by PrintOnce. Opens only in a real browser
             when unlocked by the print shop.
           </p>
         </div>

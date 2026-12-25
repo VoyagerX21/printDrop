@@ -22,8 +22,8 @@ import {
   verifyPinDigest,
 } from "./server-crypto";
 
-const META_KEY_PREFIX = "printdrop:meta:";
-const BLOB_KEY_PREFIX = "printdrop:blob:";
+const META_KEY_PREFIX = "printonce:meta:";
+const BLOB_KEY_PREFIX = "printonce:blob:";
 const POST_CONSUME_RETENTION_SECONDS = 15 * 60; // keep status timeline alive briefly after consume/wipe
 
 interface MemoryStoreState {
@@ -33,29 +33,29 @@ interface MemoryStoreState {
   emitter: EventEmitter;
 }
 
-const globalForPrintDrop = globalThis as typeof globalThis & {
-  __printDropMemoryStore?: MemoryStoreState;
-  __printDropTcpRedis?: IORedis | null;
-  __printDropUpstashRedis?: UpstashRedis | null;
+const globalForPrintOnce = globalThis as typeof globalThis & {
+  __printOnceMemoryStore?: MemoryStoreState;
+  __printOnceTcpRedis?: IORedis | null;
+  __printOnceUpstashRedis?: UpstashRedis | null;
 };
 
 function getMemoryStore(): MemoryStoreState {
-  if (!globalForPrintDrop.__printDropMemoryStore) {
+  if (!globalForPrintOnce.__printOnceMemoryStore) {
     const emitter = new EventEmitter();
     emitter.setMaxListeners(200);
-    globalForPrintDrop.__printDropMemoryStore = {
+    globalForPrintOnce.__printOnceMemoryStore = {
       meta: new Map(),
       blobs: new Map(),
       timers: new Map(),
       emitter,
     };
   }
-  return globalForPrintDrop.__printDropMemoryStore;
+  return globalForPrintOnce.__printOnceMemoryStore;
 }
 
 function getTcpRedis(): IORedis | null {
-  if (globalForPrintDrop.__printDropTcpRedis !== undefined) {
-    return globalForPrintDrop.__printDropTcpRedis;
+  if (globalForPrintOnce.__printOnceTcpRedis !== undefined) {
+    return globalForPrintOnce.__printOnceTcpRedis;
   }
   const redisUrl = process.env.REDIS_URL?.trim();
   if (redisUrl) {
@@ -67,26 +67,26 @@ function getTcpRedis(): IORedis | null {
     client.on("error", (err) => {
       console.error("[redis] connection error:", err.message);
     });
-    globalForPrintDrop.__printDropTcpRedis = client;
+    globalForPrintOnce.__printOnceTcpRedis = client;
   } else {
-    globalForPrintDrop.__printDropTcpRedis = null;
+    globalForPrintOnce.__printOnceTcpRedis = null;
   }
-  return globalForPrintDrop.__printDropTcpRedis;
+  return globalForPrintOnce.__printOnceTcpRedis;
 }
 
 function getUpstashRedis(): UpstashRedis | null {
   if (getTcpRedis()) return null;
-  if (globalForPrintDrop.__printDropUpstashRedis !== undefined) {
-    return globalForPrintDrop.__printDropUpstashRedis;
+  if (globalForPrintOnce.__printOnceUpstashRedis !== undefined) {
+    return globalForPrintOnce.__printOnceUpstashRedis;
   }
   const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
   const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
   if (url && token) {
-    globalForPrintDrop.__printDropUpstashRedis = new UpstashRedis({ url, token });
+    globalForPrintOnce.__printOnceUpstashRedis = new UpstashRedis({ url, token });
   } else {
-    globalForPrintDrop.__printDropUpstashRedis = null;
+    globalForPrintOnce.__printOnceUpstashRedis = null;
   }
-  return globalForPrintDrop.__printDropUpstashRedis;
+  return globalForPrintOnce.__printOnceUpstashRedis;
 }
 
 export function getStorageMode(): "redis" | "memory" {
@@ -552,7 +552,7 @@ export async function consumeSession(
       let attempts: number;
       const tcp = getTcpRedis();
       const upstash = getUpstashRedis();
-      const pinKey = `printdrop:pinfail:${id}`;
+      const pinKey = `printonce:pinfail:${id}`;
       const pinTtl = Math.max(
         POST_CONSUME_RETENTION_SECONDS,
         Math.ceil((record.expiresAt - Date.now()) / 1000)

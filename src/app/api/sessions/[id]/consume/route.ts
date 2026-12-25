@@ -104,11 +104,11 @@ export async function POST(req: NextRequest, context: RouteContext) {
       ...NO_STORE_HEADERS,
       "Content-Type": "application/octet-stream",
       "Content-Disposition": "inline",
-      "X-PrintDrop-IV": result.iv,
-      "X-PrintDrop-Mime": result.mimeType,
-      "X-PrintDrop-Watermark": result.hasWatermark ? "true" : "false",
-      "X-PrintDrop-Receiver-Token": result.receiverToken,
-      "X-PrintDrop-Expires-At": String(result.expiresAt),
+      "X-PrintOnce-IV": result.iv,
+      "X-PrintOnce-Mime": result.mimeType,
+      "X-PrintOnce-Watermark": result.hasWatermark ? "true" : "false",
+      "X-PrintOnce-Receiver-Token": result.receiverToken,
+      "X-PrintOnce-Expires-At": String(result.expiresAt),
     },
   });
 }

@@ -5,9 +5,9 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Security Model — PrintDrop",
+  title: "Security Model — PrintOnce",
   description:
-    "How PrintDrop encrypts documents in the browser, handles temporary sessions, and where operating-system boundaries begin.",
+    "How PrintOnce encrypts documents in the browser, handles temporary sessions, and where operating-system boundaries begin.",
 };
 
 export default function SecurityPage() {

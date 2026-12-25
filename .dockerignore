@@ -1,0 +1,18 @@
+# Version control & local files
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Build outputs & dependencies (installed inside Docker)
+node_modules
+.next
+out
+public/pdf.worker.min.mjs
+
+# Docs & audit reports
+*.md
+Dockerfile*
+docker-compose*.yml
+.dockerignore

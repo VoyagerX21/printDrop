@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* TypeSafe / Jev AI inspired precision palette */
+  --color-ivory: #F4F1EA;
+  --color-stone: #EAE6DC;
+  --color-ink: #05070E;
+  --color-navy: #193061;
+  --color-slate-deep: #434E68;
+  --color-slate-muted: #818BA6;
+  --color-jev: #77CF45;
+  --color-jev-dark: #69B649;
+  --color-sage: #D3E2B9;
+  --color-indigo: #5D4EAB;
+  --color-rule: #D4D0C5;
+  --color-danger: #B9382C;
+
+  /* Map both serif/display and mono cleanly so existing classes inherit Jev aesthetic */
+  --font-serif: var(--font-display), "Space Mono", ui-monospace, monospace;
+  --font-display: var(--font-display), "Space Mono", ui-monospace, monospace;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #F4F1EA;
+  --bg-secondary: #EAE6DC;
+  --surface: #FFFFFF;
+  --ink: #05070E;
+  --ink-muted: #434E68;
+  --navy: #193061;
+  --jev: #77CF45;
+  --jev-dark: #69B649;
+  --sage: #D3E2B9;
+  --indigo: #5D4EAB;
+  --border: #D4D0C5;
+  --danger: #B9382C;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle architectural dot-grid background for hero/technical sections */
+.jev-dot-grid {
+  background-image: radial-gradient(rgba(25, 48, 97, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.jev-dot-grid-dark {
+  background-image: radial-gradient(rgba(211, 226, 185, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Technical corner-tick framing */
+.jev-panel {
+  position: relative;
+}
+
+.jev-panel::before,
+.jev-panel::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: #193061;
+  opacity: 0.45;
+}
+
+.jev-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.jev-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* Subtle motion that respects prefers-reduced-motion */
+@keyframes pd-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pd-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pd-enter {
+  animation: pd-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pd-enter-delay {
+  animation: pd-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-pd-scale {
+  animation: pd-scale-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pd-enter,
+  .animate-pd-enter-delay,
+  .animate-pd-scale {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Prevent accidental selection/dragging inside receiver screen */
+.no-leak-surface {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Screen vs Print strict separation */
+.print-only-container {
+  position: relative;
+}
+
+.print-canvas-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: blur(18px);
+  transform: scale(1.01);
+  pointer-events: none;
+  user-select: none;
+}
+
+.privacy-shield-blur {
+  filter: blur(25px) !important;
+  transition: filter 80ms ease-out;
+}
+
+@page {
+  margin: 0;
+  size: auto;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .print-root,
+  .print-only-container,
+  .privacy-shield-blur {
+    display: block !important;
+    visibility: visible !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-canvas-wrapper {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-canvas-wrapper:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-canvas-page {
+    display: block !important;
+    visibility: visible !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100vh !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+  }
+}

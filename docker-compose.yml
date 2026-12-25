@@ -1,0 +1,61 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: printdrop-redis
+    restart: unless-stopped
+    # Zero-retention config: NO RDB snapshots, NO AOF disk persistence.
+    # Encrypted blobs live strictly in Redis RAM with strict TTLs.
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - volatile-ttl
+      - --requirepass
+      - ${REDIS_PASSWORD:-printdrop-local-change-me}
+    networks:
+      - printdrop-internal
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD:-printdrop-local-change-me}\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-printdrop-local-change-me}
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
+  printdrop:
+    # Replace with your Docker Hub image via .env (e.g. alice/printdrop:1.0.0)
+    image: ${DOCKERHUB_IMAGE:-yourdockerhubusername/printdrop:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: printdrop-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      REDIS_URL: redis://:${REDIS_PASSWORD:-printdrop-local-change-me}@redis:6379
+      JEV_API_KEY: ${JEV_API_KEY:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - printdrop-internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  printdrop-internal:
+    driver: bridge

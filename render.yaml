@@ -32,6 +32,9 @@ services:
           type: keyvalue
           name: printonce-redis
           property: connectionString
+      # Optional: set to your custom domain for canonical SEO URLs (falls back to RENDER_EXTERNAL_URL)
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
       # Optional: prompted securely in Render Dashboard — never stored in Git
       - key: JEV_API_KEY
         sync: false

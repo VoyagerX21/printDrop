@@ -5,9 +5,10 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Security Model — PrintOnce",
+  title: "Security Model",
   description:
-    "How PrintOnce encrypts documents in the browser, handles temporary sessions, and where operating-system boundaries begin.",
+    "How PrintOnce encrypts documents in the browser with AES-256-GCM, isolates decryption keys in the URL fragment, and where OS and printer boundaries begin.",
+  alternates: { canonical: "/security" },
 };
 
 export default function SecurityPage() {

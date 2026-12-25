@@ -5,9 +5,10 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { SenderUploadForm } from "@/components/SenderUploadForm";
 
 export const metadata: Metadata = {
-  title: "Prepare Document — PrintOnce",
+  title: "Prepare Document",
   description:
-    "Upload your document, configure expiration and optional security rules, and create an encrypted one-time print link.",
+    "Upload a PDF, JPG, or PNG, set an expiration timer, optional verbal PIN, and watermark, and generate an encrypted one-time print link right in your browser.",
+  alternates: { canonical: "/upload" },
 };
 
 export default function UploadPage() {
